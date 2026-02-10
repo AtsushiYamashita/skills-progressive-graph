@@ -93,8 +93,17 @@ IF all checks PASS:
   → Proceed to 08_langgraph_immpe
 ELSE:
   → Report failures to Commander
-  → Commander initiates fallback to Stage 03
-  → Preserve Stage 01/02 artifacts (re-decomposition only)
+  → Commander determines fallback target based on failed check:
+
+      V1 (要件↔WBS整合)   → Stage 03 (WBS再分解)
+      V2 (100%ルール)      → Stage 03 (WBS再分解)
+      V3 (DoD完全性)      → Stage 04 (DoD再定義)
+      V4 (依存グラフ)     → Stage 05 (依存再分析)
+      V5 (Mermaid構文)    → Stage 06 (Mermaid再生成)
+      V6 (一貫性)         → Stage 03 (全体再構築)
+      複数チェックFAIL   → 最も上流のステージにフォールバック
+
+  → Preserve upstream artifacts (fallback先より前の成果物を保持)
   → Increment retry counter
   → IF retry_count > 2: Escalate to user
 ```
@@ -110,7 +119,7 @@ ELSE:
 検証レポートを `08_langgraph_immpe` に渡す。
 03–06の全出力も併せて引き継ぐ（LangGraph設計の入力）。
 
-## Fallback → 03 (on FAIL)
+## Fallback (on FAIL)
 
-失敗レポートを `03_wbs_decomposition` に返す。
-01/02の成果物は保持し、WBS再分解から再開する。
+失敗レポートを該当ステージに返す（V1/V2→03、V3→04、V4→05、V5→06、V6→03）。
+fallback先より上流の成果物は保持し、該当ステージから再開する。
