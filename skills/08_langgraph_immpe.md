@@ -17,7 +17,8 @@ Supervisor-Workerパターンで、WBSの各ワークパッケージをノード
 - **Mode A** (デフォルト): WBSリーフノード → ワーカーノード、依存関係 → エッジとしてマッピング
 - **Mode B**: 01-09ステージ → ノード、パイプライン順序 → エッジとして固定マッピング
 
-> コマンダーは、ユーザーの原文に「LangGraph」が明示的に含まれている場合は Mode A を優先する。
+> コマンダーは、ユーザーの原文に以下のキーワードが含まれている場合は Mode A を優先する:
+> 「LangGraph」「StateGraph」「グラフ構造」「DAG」「ワークフロー」「pipeline」「オーケストレーション」
 > 含まれていない場合、LangGraphは計画の内部表現（Mode B）として使用する。
 
 ## Input
@@ -83,10 +84,11 @@ def supervisor_node(state: PlanExecutionState) -> dict:
         # 全タスク完了 → 検証へ
         return {"current_phase": "verifying"}
 
-    # 次のバッチを選択
+    # 次のバッチを選択（上限: 5ワーカー/バッチ）
+    batch = executable[:5]  # 並列上限を超える場合は次バッチに繰り越し
     return {
         "current_phase": "executing",
-        "task_status": {wp: "in_progress" for wp in executable}
+        "task_status": {wp: "in_progress" for wp in batch}
     }
 ```
 

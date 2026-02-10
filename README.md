@@ -35,15 +35,16 @@ Verified Plan + Mermaid Diagrams + LangGraph Spec
 
 ## Deliverables
 
-| #   | Artifact                | Format                                   |
-| --- | ----------------------- | ---------------------------------------- |
-| 1   | Structured Requirements | Markdown (5W1H)                          |
-| 2   | WBS Tree + Dictionary   | Markdown + JSON                          |
-| 3   | DoD Table               | Markdown table                           |
-| 4   | Dependency Graph        | JSON adjacency list                      |
-| 5   | Mermaid Visualizations  | Flowchart + Gantt                        |
-| 6   | LangGraph Blueprint     | Python pseudocode + Mermaid stateDiagram |
-| 7   | Verification Reports    | Stage 07 + 09 reports                    |
+| #   | Artifact                | Format                                     |
+| --- | ----------------------- | ------------------------------------------ |
+| 1   | Structured Requirements | Markdown (5W1H)                            |
+| 2   | WBS Tree + Dictionary   | Markdown + JSON                            |
+| 3   | DoD Table               | Markdown table                             |
+| 4   | Dependency Graph        | JSON adjacency list                        |
+| 5   | Mermaid Visualizations  | Flowchart + Gantt                          |
+| 6   | LangGraph Blueprint     | Python pseudocode + Mermaid stateDiagram   |
+| 7   | Verification Reports    | Stage 07 + 09 reports                      |
+| 8   | Failure Registry        | FAIL events, fallback loops, ASSUMED items |
 
 ## File Structure
 

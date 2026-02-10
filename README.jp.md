@@ -35,15 +35,16 @@
 
 ## 成果物
 
-| #   | 成果物           | 形式                                    |
-| --- | ---------------- | --------------------------------------- |
-| 1   | 構造化要件定義書 | Markdown (5W1H)                         |
-| 2   | WBSツリー + 辞書 | Markdown + JSON                         |
-| 3   | DoD一覧表        | Markdownテーブル                        |
-| 4   | 依存グラフ       | JSON隣接リスト                          |
-| 5   | Mermaid可視化    | フローチャート + Gantt                  |
-| 6   | LangGraph設計書  | Python擬似コード + Mermaid stateDiagram |
-| 7   | 検証レポート     | Stage 07 + 09 レポート                  |
+| #   | 成果物           | 形式                                          |
+| --- | ---------------- | --------------------------------------------- |
+| 1   | 構造化要件定義書 | Markdown (5W1H)                               |
+| 2   | WBSツリー + 辞書 | Markdown + JSON                               |
+| 3   | DoD一覧表        | Markdownテーブル                              |
+| 4   | 依存グラフ       | JSON隣接リスト                                |
+| 5   | Mermaid可視化    | フローチャート + Gantt                        |
+| 6   | LangGraph設計書  | Python擬似コード + Mermaid stateDiagram       |
+| 7   | 検証レポート     | Stage 07 + 09 レポート                        |
+| 8   | 失敗登録簿       | FAILイベント、フォールバック履歴、ASSUMED項目 |
 
 ## ファイル構成
 

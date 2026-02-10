@@ -93,6 +93,40 @@ Upon successful pipeline completion (stage 09 PASS), present to user:
 5. **Gantt Chart** — Mermaid Gantt diagram
 6. **LangGraph Blueprint** — StateGraph node/edge specification
 7. **Verification Report** — All quality gates passed
+8. **Failure Registry (失敗登録簿)** — All FAIL events, fallback loops, BLOCKER resolutions, `[ASSUMED]` items
+
+### Failure Registry Format
+
+```markdown
+# Failure Registry
+
+## Summary
+
+- Total FAIL events: N
+- Fallback loops: N
+- BLOCKER→ASSUMED demotions: N
+- Max retry depth reached: Y/N
+
+## Event Log
+
+### [FAIL-001] Stage:07 | Check:V3 | Retry:1/2
+
+- **Timestamp**: {ISO8601}
+- **Failed check**: DoD完全性 — WP-1.1.2のDoD未定義
+- **Root cause**: 03で分解追加されたWPに04がDoD生成を漏らした
+- **Remediation**: Fallback→04, DoD追加
+- **Result**: Resolved at retry 1
+
+### [ASSUMED-001] Stage:02 | Item:UNDEFINED-003
+
+- **Original**: 🔴 BLOCKER — デプロイ先未定
+- **User response**: 「わからない」
+- **Assumed value**: AWS ECS (業界標準のデフォルト)
+- **Risk**: 本番環境で不適合の可能性
+```
+
+> Failure Registryはパイプライン実行中にインクリメンタルに構築される。
+> 各ステージのFAIL/ASSUMED発生時にコマンダーがエントリを追加する。
 
 ## User Interaction Protocol
 
